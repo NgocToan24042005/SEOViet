@@ -89,8 +89,8 @@ export type Plan = {
 export const plans: Plan[] = [
   {
     name: 'Khởi đầu',
-    price: '1.500.000đ',
-    amount: 1500000,
+    price: '999.000đ',
+    amount: 999000,
     unit: '/ trọn gói',
     desc: 'Cửa hàng mới, chưa có Google Maps.',
     features: [
@@ -103,9 +103,9 @@ export const plans: Plan[] = [
   },
   {
     name: 'Tăng trưởng',
-    price: '2.500.000đ',
-    amount: 2500000,
-    unit: '/ tháng',
+    price: '1.699.000đ',
+    amount: 1699000,
+    unit: '/ trọn gói',
     desc: 'Muốn lên top khu vực và có thêm khách.',
     features: [
       'Tối ưu SEO Maps theo từ khóa',
@@ -119,9 +119,9 @@ export const plans: Plan[] = [
   },
   {
     name: 'Chuyên nghiệp',
-    price: '4.500.000đ',
-    amount: 4500000,
-    unit: '/ tháng',
+    price: '7.699.000đ',
+    amount: 7699000,
+    unit: '/ trọn gói',
     desc: 'Cạnh tranh mạnh, cần hình ảnh chỉn chu.',
     features: [
       'Tất cả quyền lợi gói Tăng trưởng',
@@ -183,6 +183,6 @@ export const faqs = [
   },
   {
     q: 'Thanh toán như thế nào?',
-    a: 'Gói trọn gói thanh toán 50% khi bắt đầu, 50% khi hoàn thành. Gói tháng thanh toán đầu mỗi tháng, có thể dừng bất cứ lúc nào.',
+    a: 'Gói trọn gói thanh toán 50% khi bắt đầu, 50% khi hoàn thành. Tất cả các gói đều tính trọn gói, không thu phí hằng tháng.',
   },
 ]

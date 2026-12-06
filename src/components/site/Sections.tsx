@@ -97,7 +97,7 @@ export function Pricing({ onPick }: { onPick: (plan: string) => void }) {
         <div className="reveal mx-auto max-w-2xl text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-300">Bảng giá</p>
           <h2 className="mt-3 text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">Gói dịch vụ rõ ràng, không phí ẩn</h2>
-          <p className="mt-4 text-lg text-white/60">Giá chưa gồm VAT. Gói tháng có thể dừng bất cứ lúc nào.</p>
+          <p className="mt-4 text-lg text-white/60">Giá chưa gồm VAT. Thanh toán trọn gói, không thu phí hằng tháng.</p>
         </div>
 
         <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
@@ -125,7 +125,7 @@ export function Pricing({ onPick }: { onPick: (plan: string) => void }) {
                 <span className="block text-[1.7rem] font-extrabold tracking-tight tabular-nums">
                   {p.amount ? (
                     <>
-                      <NumberTicker value={p.amount} startValue={Math.round(p.amount * 0.6)} step={100000} className="tracking-tight text-current" />đ
+                      <NumberTicker value={p.amount} startValue={Math.round(p.amount * 0.6)} step={1000} className="tracking-tight text-current" />đ
                     </>
                   ) : (
                     p.price
