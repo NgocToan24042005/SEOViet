@@ -95,7 +95,7 @@ export const plans: Plan[] = [
     amount: 999000,
     unit: '/ trọn gói',
     desc: 'Cửa hàng mới, chưa có Google Maps.',
-    gift: { count: '50', label: 'lời mời đánh giá gửi tới khách thật' },
+    gift: { count: '50', label: 'đánh giá GoogleMaps' },
     features: [
       'Tạo & xác minh 1 hồ sơ',
       'Điền đầy đủ thông tin, danh mục',
@@ -110,7 +110,7 @@ export const plans: Plan[] = [
     amount: 1699000,
     unit: '/ trọn gói',
     desc: 'Muốn lên top khu vực và có thêm khách.',
-    gift: { count: '100', label: 'lời mời đánh giá gửi tới khách thật' },
+    gift: { count: '100', label: 'đánh giá GoogleMaps' },
     features: [
       'Tối ưu SEO Maps theo từ khóa',
       '4 bài đăng / tháng',
@@ -127,7 +127,7 @@ export const plans: Plan[] = [
     amount: 7699000,
     unit: '/ trọn gói',
     desc: 'Cạnh tranh mạnh, cần hình ảnh chỉn chu.',
-    gift: { count: '500', label: 'lời mời đánh giá gửi tới khách thật' },
+    gift: { count: '500', label: 'đánh giá GoogleMaps' },
     features: [
       'Tất cả quyền lợi gói Tăng trưởng',
       '8 bài đăng / tháng',
@@ -142,7 +142,7 @@ export const plans: Plan[] = [
     price: 'Liên hệ',
     unit: '',
     desc: 'Nhiều chi nhánh, nhiều tỉnh thành.',
-    gift: { count: '1.000', label: 'lời mời đánh giá gửi tới khách thật' },
+    gift: { count: '1.000', label: 'đánh giá GoogleMaps' },
     features: [
       'Quản lý tập trung nhiều hồ sơ',
       'Đồng bộ thông tin toàn chuỗi',
