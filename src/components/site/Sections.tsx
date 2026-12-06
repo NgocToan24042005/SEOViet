@@ -5,6 +5,7 @@ import {
   BadgeCheck,
   Camera,
   Check,
+  Gift,
   MapPinPlus,
   MessageSquareReply,
   Phone,
@@ -133,6 +134,25 @@ export function Pricing({ onPick }: { onPick: (plan: string) => void }) {
                 </span>
                 <span className={`block min-h-5 text-sm ${p.popular ? "text-white/75" : "text-white/50"}`}>{p.unit}</span>
               </p>
+              {p.gift && (
+                <div
+                  className={`mt-5 flex items-center gap-3 rounded-2xl p-3 ring-1 ${
+                    p.popular ? 'bg-amber-300 text-ink ring-amber-200' : 'bg-amber-300/10 text-amber-100 ring-amber-300/30'
+                  }`}
+                >
+                  <span
+                    className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${
+                      p.popular ? 'bg-white/70 text-amber-600' : 'bg-amber-300 text-ink'
+                    }`}
+                  >
+                    <Gift className="size-5" />
+                  </span>
+                  <span className="min-w-0 text-sm leading-tight">
+                    <span className="block text-[11px] font-bold uppercase tracking-wider opacity-70">Quà tặng</span>
+                    <span className="font-extrabold">{p.gift.count}</span> {p.gift.label}
+                  </span>
+                </div>
+              )}
               <ul className="mt-6 flex-1 space-y-3 text-sm">
                 {p.features.map((f) => (
                   <li key={f} className="flex gap-2.5">
