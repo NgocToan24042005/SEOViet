@@ -49,19 +49,8 @@ export function HeroProofs() {
   return (
     <div className="relative mx-auto w-full min-w-0 max-w-[460px]">
       <div className="hero-card relative overflow-hidden rounded-[28px] bg-[#202124] shadow-2xl shadow-brand-900/25 ring-1 ring-brand-900/10">
-        {/* Thanh trên */}
-        <div className="flex items-center justify-between gap-3 px-4 pt-4 text-xs font-semibold text-white/70">
-          <span className="flex items-center gap-1.5">
-            <span className="size-2 animate-pulse rounded-full bg-emerald-400" />
-            {current.kind === 'map' ? 'Kết quả tìm kiếm Google Maps' : `Đánh giá 5★ của khách thật (${current.n}/${c.reviewCount ?? 2})`}
-          </span>
-          <span className="tabular-nums">
-            {current.caseIndex + 1}/{list.length}
-          </span>
-        </div>
-
         {/* Trình chiếu */}
-        <div className="group/car relative">
+        <div className="group/car relative pt-2">
           <div ref={emblaRef} className="overflow-hidden" aria-roledescription="carousel" aria-label="Dẫn chứng Top 3 Google Maps và đánh giá của khách">
             <div className="flex touch-pan-y">
               {slides.map((s, i) => (
@@ -93,7 +82,7 @@ export function HeroProofs() {
             </p>
           </div>
 
-          <div className="mt-3 flex items-center justify-between gap-3">
+          <div className="mt-3 flex items-center gap-3">
             <div className="flex flex-wrap gap-1.5">
               {list.map((lc, ci) => (
                 <button
@@ -104,24 +93,6 @@ export function HeroProofs() {
                   className={`h-2 rounded-full transition-all ${ci === current.caseIndex ? 'w-6 bg-brand-600' : 'w-2 bg-brand-200 hover:bg-brand-300'}`}
                 />
               ))}
-            </div>
-            <div className="flex shrink-0 gap-1.5">
-              <button
-                type="button"
-                aria-label="Ảnh trước"
-                onClick={() => embla?.scrollPrev()}
-                className="flex size-9 items-center justify-center rounded-full border border-brand-100 text-brand-700 transition hover:border-brand-400"
-              >
-                <ChevronLeft className="size-4" />
-              </button>
-              <button
-                type="button"
-                aria-label="Ảnh tiếp"
-                onClick={() => embla?.scrollNext()}
-                className="flex size-9 items-center justify-center rounded-full border border-brand-100 text-brand-700 transition hover:border-brand-400"
-              >
-                <ChevronRight className="size-4" />
-              </button>
             </div>
           </div>
         </div>
