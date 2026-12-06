@@ -7,7 +7,6 @@ import { useGSAP } from '@gsap/react'
 import { setLenis, scrollToHash } from '@/lib/scroll'
 import { Header } from '@/components/site/Header'
 import { Hero } from '@/components/site/Hero'
-import { Proofs } from '@/components/site/Proofs'
 import { ReviewToolkit } from '@/components/site/ReviewToolkit'
 import { Toaster } from 'sonner'
 import {
@@ -70,7 +69,6 @@ export default function App() {
         <IndustriesMarquee />
         <Reasons />
         <Services />
-        <Proofs />
         <Pricing onPick={pickPlan} />
         <Process />
         <Commitment />
