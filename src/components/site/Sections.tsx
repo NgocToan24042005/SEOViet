@@ -397,13 +397,13 @@ function Field({
 /* ---------- Footer ---------- */
 export function Footer() {
   return (
-    <footer className="bg-ink py-12 text-white/60">
+    <footer className="bg-ink pt-12 pb-24 text-white/75 md:pb-12">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 md:flex-row md:items-center md:justify-between">
         <div>
           <Logo light />
           <p className="mt-3 max-w-sm text-sm">Dịch vụ tạo, xác minh và tối ưu Google Maps cho doanh nghiệp địa phương.</p>
         </div>
-        <nav className="flex flex-wrap gap-6 text-sm">
+        <nav className="-mx-3 flex flex-wrap gap-x-2 text-sm">
           {nav.map((n) => (
             <a
               key={n.href}
@@ -412,14 +412,14 @@ export function Footer() {
                 e.preventDefault()
                 scrollToHash(n.href)
               }}
-              className="hover:text-white"
+              className="inline-flex min-h-11 items-center px-3 hover:text-white"
             >
               {n.label}
             </a>
           ))}
         </nav>
       </div>
-      <p className="mx-auto mt-10 max-w-6xl px-5 text-xs text-white/40">
+      <p className="mx-auto mt-10 max-w-6xl px-5 text-sm text-white/65">
         © {new Date().getFullYear()} {brand.name}. Google Maps là thương hiệu của Google LLC; {brand.name} là đơn vị độc lập.
       </p>
     </footer>
@@ -429,23 +429,23 @@ export function Footer() {
 /* ---------- Nút liên hệ nổi ---------- */
 export function FloatingContact() {
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex flex-col gap-3">
+    <div className="fixed bottom-4 right-3 z-40 flex flex-col gap-2.5 md:bottom-6 md:right-6 md:gap-3">
       <a
         href={brand.zalo}
         target="_blank"
         rel="noreferrer"
         aria-label="Nhắn Zalo"
-        className="flex size-14 items-center justify-center rounded-full bg-white text-sm font-extrabold text-brand-600 shadow-xl ring-1 ring-brand-100 transition hover:scale-105"
+        className="flex size-12 items-center justify-center rounded-full bg-white text-xs font-extrabold md:size-14 md:text-sm text-brand-600 shadow-xl ring-1 ring-brand-100 transition hover:scale-105"
       >
         Zalo
       </a>
       <a
         href={`tel:${brand.phone}`}
         aria-label={`Gọi ${brand.phoneDisplay}`}
-        className="relative flex size-14 items-center justify-center rounded-full bg-brand-600 text-white shadow-xl shadow-brand-600/30 transition hover:scale-105"
+        className="relative flex size-12 items-center justify-center rounded-full bg-brand-600 md:size-14 text-white shadow-xl shadow-brand-600/30 transition hover:scale-105"
       >
         <span className="absolute inset-0 animate-ping rounded-full bg-brand-500/40" />
-        <Phone className="relative size-6" />
+        <Phone className="relative size-5 md:size-6" />
       </a>
     </div>
   )
