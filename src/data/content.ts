@@ -7,6 +7,8 @@ export const brand = {
   phone: '0394789888',
   phoneDisplay: '0394 789 888',
   zalo: 'https://zalo.me/0394789888',
+  // Link ứng dụng web Google Apps Script (kết thúc bằng /exec) để lưu khách vào Google Sheet
+  leadEndpoint: '',
 }
 
 export const nav = [

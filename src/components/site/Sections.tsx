@@ -15,6 +15,7 @@ import {
 } from 'lucide-react'
 import { brand, faqs, industries, nav, plans, reasons, services, steps } from '@/data/content'
 import { scrollToHash } from '@/lib/scroll'
+import { sendLead } from '@/lib/lead'
 import { toast } from 'sonner'
 import { BorderBeam } from '@/components/ui/border-beam'
 import { NumberTicker } from '@/components/ui/number-ticker'
@@ -91,7 +92,7 @@ export function Services() {
 /* ---------- Bảng giá ---------- */
 export function Pricing({ onPick }: { onPick: (plan: string) => void }) {
   return (
-    <section id="bang-gia" className="bg-ink py-24 text-white">
+    <section id="bang-gia" className="overflow-x-clip bg-ink py-24 text-white">
       <div className="mx-auto max-w-6xl px-5">
         <div className="reveal mx-auto max-w-2xl text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-300">Bảng giá</p>
@@ -287,6 +288,7 @@ export function Faq() {
 /* ---------- Form tư vấn ---------- */
 export function Contact({ plan, setPlan }: { plan: string; setPlan: (p: string) => void }) {
   const [sent, setSent] = useState(false)
+  const [sending, setSending] = useState(false)
 
   return (
     <section id="lien-he" className="py-24">
@@ -317,13 +319,36 @@ export function Contact({ plan, setPlan }: { plan: string; setPlan: (p: string) 
 
         <form
           className="reveal rounded-3xl bg-white p-7 shadow-xl shadow-brand-900/5 ring-1 ring-brand-100 md:p-9"
-          onSubmit={(e) => {
+          onSubmit={async (e) => {
             e.preventDefault()
-            // TODO: nối form với Google Sheet / n8n để lưu thông tin khách
-            setSent(true)
-            toast.success('Đã gửi yêu cầu tư vấn!', {
-              description: `${brand.name} sẽ gọi lại cho bạn trong giờ làm việc.`,
+            if (sending) return
+            const fd = new FormData(e.currentTarget)
+            const phone = String(fd.get('phone') || '').replace(/[^\d+]/g, '')
+            if (!/^(\+?84|0)\d{8,10}$/.test(phone)) {
+              toast.error('Số điện thoại chưa đúng', { description: 'Ví dụ: 0912 345 678' })
+              return
+            }
+            setSending(true)
+            const ok = await sendLead({
+              name: String(fd.get('name') || ''),
+              phone,
+              business: String(fd.get('business') || ''),
+              plan,
+              website: String(fd.get('website') || ''),
+              page: window.location.href,
             })
+            setSending(false)
+            if (ok) {
+              setSent(true)
+              toast.success('Đã gửi yêu cầu tư vấn!', {
+                description: `${brand.name} sẽ gọi lại cho bạn trong giờ làm việc.`,
+              })
+            } else {
+              toast.error('Chưa gửi được', {
+                description: `Vui lòng thử lại hoặc gọi ngay ${brand.phoneDisplay}.`,
+                duration: 8000,
+              })
+            }
           }}
         >
           {sent ? (
@@ -353,12 +378,24 @@ export function Contact({ plan, setPlan }: { plan: string; setPlan: (p: string) 
                   ))}
                 </select>
               </label>
+              {/* Ô bẫy chống spam: ẩn với người thật, bot thường tự điền */}
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="absolute -left-[9999px] size-px opacity-0"
+              />
               <button
                 type="submit"
-                className="mt-2 rounded-full bg-brand-600 py-3.5 font-semibold text-white shadow-lg shadow-brand-600/25 transition hover:bg-brand-700"
+                disabled={sending}
+                className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 py-3.5 font-semibold text-white shadow-lg shadow-brand-600/25 transition hover:bg-brand-700 disabled:cursor-wait disabled:opacity-70"
               >
-                Gửi yêu cầu tư vấn
+                {sending && <span className="size-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />}
+                {sending ? 'Đang gửi…' : 'Gửi yêu cầu tư vấn'}
               </button>
+              <p className="text-center text-xs text-ink/50">Thông tin của bạn chỉ dùng để liên hệ tư vấn.</p>
             </div>
           )}
         </form>
