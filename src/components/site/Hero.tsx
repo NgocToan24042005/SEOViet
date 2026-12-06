@@ -4,6 +4,7 @@ import { useGSAP } from '@gsap/react'
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import { brand, heroPoints } from '@/data/content'
 import { scrollToHash } from '@/lib/scroll'
+import { ShimmerButton } from '@/components/ui/shimmer-button'
 import { MapMock } from './MapMock'
 
 export function Hero() {
@@ -45,17 +46,17 @@ export function Hero() {
           </p>
 
           <div className="hero-in mt-8 flex flex-col gap-3 sm:flex-row">
-            <a
-              href="#bang-gia"
-              onClick={(e) => {
-                e.preventDefault()
-                scrollToHash('#bang-gia')
-              }}
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 px-7 py-3.5 font-semibold text-white shadow-xl shadow-brand-600/25 transition hover:bg-brand-700"
+            <ShimmerButton
+              type="button"
+              onClick={() => scrollToHash('#bang-gia')}
+              background="#1a56e8"
+              shimmerColor="#bcd6ff"
+              shimmerDuration="2.6s"
+              className="group gap-2 px-7 py-3.5 font-semibold shadow-xl shadow-brand-600/25"
             >
               Xem bảng giá
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-            </a>
+            </ShimmerButton>
             <a
               href={brand.zalo}
               target="_blank"

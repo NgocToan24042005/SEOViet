@@ -5,7 +5,6 @@ import {
   BadgeCheck,
   Camera,
   Check,
-  ChevronDown,
   MapPinPlus,
   MessageSquareReply,
   Phone,
@@ -16,6 +15,11 @@ import {
 } from 'lucide-react'
 import { brand, faqs, industries, nav, plans, reasons, services, steps } from '@/data/content'
 import { scrollToHash } from '@/lib/scroll'
+import { toast } from 'sonner'
+import { BorderBeam } from '@/components/ui/border-beam'
+import { NumberTicker } from '@/components/ui/number-ticker'
+import { Marquee } from '@/components/ui/marquee'
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { Logo } from './Logo'
 
 const icons: Record<string, LucideIcon> = { MapPinPlus, TrendingUp, QrCode, MessageSquareReply, Camera, ShieldCheck }
@@ -24,7 +28,9 @@ function SectionHead({ eyebrow, title, text }: { eyebrow: string; title: string;
   return (
     <div className="reveal mx-auto max-w-2xl text-center">
       <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-600">{eyebrow}</p>
-      <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">{title}</h2>
+      <h2 className="mt-3 text-balance text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+        {title}
+      </h2>
       {text && <p className="mt-4 text-lg text-ink/60">{text}</p>}
     </div>
   )
@@ -89,7 +95,7 @@ export function Pricing({ onPick }: { onPick: (plan: string) => void }) {
       <div className="mx-auto max-w-6xl px-5">
         <div className="reveal mx-auto max-w-2xl text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-300">Bảng giá</p>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Gói dịch vụ rõ ràng, không phí ẩn</h2>
+          <h2 className="mt-3 text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">Gói dịch vụ rõ ràng, không phí ẩn</h2>
           <p className="mt-4 text-lg text-white/60">Giá chưa gồm VAT. Gói tháng có thể dừng bất cứ lúc nào.</p>
         </div>
 
@@ -104,14 +110,26 @@ export function Pricing({ onPick }: { onPick: (plan: string) => void }) {
               }`}
             >
               {p.popular && (
-                <span className="absolute -top-3 left-7 rounded-full bg-amber-300 px-3 py-1 text-xs font-bold text-ink">
-                  Được chọn nhiều nhất
-                </span>
+                <>
+                  <BorderBeam size={120} duration={7} colorFrom="#ffffff" colorTo="#fcd34d" borderWidth={2} />
+                  <BorderBeam size={120} duration={7} delay={3.5} colorFrom="#fcd34d" colorTo="#ffffff" borderWidth={2} />
+                  <span className="absolute -top-3 left-7 z-10 rounded-full bg-amber-300 px-3 py-1 text-xs font-bold text-ink">
+                    Được chọn nhiều nhất
+                  </span>
+                </>
               )}
               <h3 className="text-lg font-bold">{p.name}</h3>
               <p className={`mt-1 text-sm ${p.popular ? 'text-white/80' : 'text-white/55'}`}>{p.desc}</p>
               <p className="mt-6">
-                <span className="block text-[1.7rem] font-extrabold tracking-tight">{p.price}</span>
+                <span className="block text-[1.7rem] font-extrabold tracking-tight tabular-nums">
+                  {p.amount ? (
+                    <>
+                      <NumberTicker value={p.amount} startValue={Math.round(p.amount * 0.6)} className="tracking-tight text-current" />đ
+                    </>
+                  ) : (
+                    p.price
+                  )}
+                </span>
                 <span className={`block min-h-5 text-sm ${p.popular ? "text-white/75" : "text-white/50"}`}>{p.unit}</span>
               </p>
               <ul className="mt-6 flex-1 space-y-3 text-sm">
@@ -199,18 +217,44 @@ export function Commitment() {
               {` ${brand.name}`} giúp bạn xây uy tín bền vững bằng đánh giá từ chính khách hàng thật.
             </p>
           </div>
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-200">Phù hợp với</p>
-            <ul className="mt-4 flex flex-wrap gap-2.5">
-              {industries.map((x) => (
-                <li key={x} className="rounded-full bg-white/10 px-4 py-2 text-sm font-medium ring-1 ring-white/15">
-                  {x}
-                </li>
-              ))}
-            </ul>
+          <div className="flex flex-col items-start justify-center rounded-3xl bg-white/[0.07] p-8 ring-1 ring-white/15 md:items-center md:text-center">
+            <p className="text-7xl font-extrabold tracking-tight md:text-8xl">
+              <NumberTicker value={100} startValue={0} direction="down" className="text-current" />
+            </p>
+            <p className="mt-2 text-lg font-semibold">đánh giá ảo</p>
+            <p className="mt-1 text-sm text-white/70">Mọi đánh giá đến từ khách hàng thật của bạn</p>
           </div>
         </div>
       </div>
+    </section>
+  )
+}
+
+/* ---------- Dải ngành nghề chạy ngang ---------- */
+export function IndustriesMarquee() {
+  const half = Math.ceil(industries.length / 2)
+  const Chip = ({ label }: { label: string }) => (
+    <span className="rounded-full border border-brand-100 bg-white px-5 py-2.5 text-sm font-semibold text-ink/75 shadow-sm">
+      {label}
+    </span>
+  )
+  return (
+    <section aria-label="Ngành nghề phù hợp" className="relative py-6">
+      <p className="mb-4 text-center text-sm font-semibold uppercase tracking-[0.14em] text-brand-600">
+        Phù hợp với mọi doanh nghiệp có địa điểm
+      </p>
+      <Marquee pauseOnHover className="[--duration:40s] [--gap:0.75rem]">
+        {industries.slice(0, half).map((x) => (
+          <Chip key={x} label={x} />
+        ))}
+      </Marquee>
+      <Marquee reverse pauseOnHover className="[--duration:40s] [--gap:0.75rem]">
+        {industries.slice(half).map((x) => (
+          <Chip key={x} label={x} />
+        ))}
+      </Marquee>
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-white" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-white" />
     </section>
   )
 }
@@ -221,17 +265,20 @@ export function Faq() {
     <section id="hoi-dap" className="border-t border-brand-100 bg-brand-50/50 py-24">
       <div className="mx-auto max-w-3xl px-5">
         <SectionHead eyebrow="Hỏi đáp" title="Câu hỏi thường gặp" />
-        <div className="mt-12 space-y-3">
+        <Accordion className="mt-12 space-y-3">
           {faqs.map((f) => (
-            <details key={f.q} className="reveal group rounded-2xl bg-white p-5 ring-1 ring-brand-100 open:ring-brand-300">
-              <summary className="flex cursor-pointer items-center justify-between gap-4 font-semibold">
+            <AccordionItem
+              key={f.q}
+              value={f.q}
+              className="reveal rounded-2xl border-0 bg-white px-5 ring-1 ring-brand-100 transition-shadow data-open:ring-brand-300 data-open:shadow-lg data-open:shadow-brand-900/5"
+            >
+              <AccordionTrigger className="py-5 text-base font-semibold hover:no-underline **:data-[slot=accordion-trigger-icon]:size-5 **:data-[slot=accordion-trigger-icon]:text-brand-600">
                 {f.q}
-                <ChevronDown className="size-5 shrink-0 text-brand-600 transition-transform group-open:rotate-180" />
-              </summary>
-              <p className="mt-3 leading-relaxed text-ink/65">{f.a}</p>
-            </details>
+              </AccordionTrigger>
+              <AccordionContent className="pb-5 text-base leading-relaxed text-ink/65">{f.a}</AccordionContent>
+            </AccordionItem>
           ))}
-        </div>
+        </Accordion>
       </div>
     </section>
   )
@@ -246,7 +293,9 @@ export function Contact({ plan, setPlan }: { plan: string; setPlan: (p: string) 
       <div className="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-2">
         <div className="reveal">
           <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-600">Liên hệ</p>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Nhận tư vấn & kiểm tra hồ sơ miễn phí</h2>
+          <h2 className="mt-3 text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">
+            Nhận tư vấn & kiểm tra hồ sơ miễn phí
+          </h2>
           <p className="mt-4 text-lg text-ink/60">
             Để lại thông tin, chúng tôi sẽ kiểm tra hồ sơ Google Maps hiện tại của bạn và gọi lại trong giờ làm việc.
           </p>
@@ -272,6 +321,9 @@ export function Contact({ plan, setPlan }: { plan: string; setPlan: (p: string) 
             e.preventDefault()
             // TODO: nối form với Google Sheet / n8n để lưu thông tin khách
             setSent(true)
+            toast.success('Đã gửi yêu cầu tư vấn!', {
+              description: `${brand.name} sẽ gọi lại cho bạn trong giờ làm việc.`,
+            })
           }}
         >
           {sent ? (

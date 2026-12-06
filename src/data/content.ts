@@ -73,6 +73,8 @@ export const services = [
 export type Plan = {
   name: string
   price: string
+  /** số tiền để chạy hiệu ứng đếm; bỏ trống nếu là "Liên hệ" */
+  amount?: number
   unit: string
   desc: string
   features: string[]
@@ -85,6 +87,7 @@ export const plans: Plan[] = [
   {
     name: 'Khởi đầu',
     price: '1.500.000đ',
+    amount: 1500000,
     unit: '/ trọn gói',
     desc: 'Cửa hàng mới, chưa có Google Maps.',
     features: [
@@ -98,6 +101,7 @@ export const plans: Plan[] = [
   {
     name: 'Tăng trưởng',
     price: '2.500.000đ',
+    amount: 2500000,
     unit: '/ tháng',
     desc: 'Muốn lên top khu vực và có thêm khách.',
     features: [
@@ -113,6 +117,7 @@ export const plans: Plan[] = [
   {
     name: 'Chuyên nghiệp',
     price: '4.500.000đ',
+    amount: 4500000,
     unit: '/ tháng',
     desc: 'Cạnh tranh mạnh, cần hình ảnh chỉn chu.',
     features: [

@@ -7,10 +7,12 @@ import { useGSAP } from '@gsap/react'
 import { setLenis, scrollToHash } from '@/lib/scroll'
 import { Header } from '@/components/site/Header'
 import { Hero } from '@/components/site/Hero'
+import { Toaster } from 'sonner'
 import {
   Commitment,
   Contact,
   Faq,
+  IndustriesMarquee,
   FloatingContact,
   Footer,
   Pricing,
@@ -63,6 +65,7 @@ export default function App() {
       <Header />
       <main>
         <Hero />
+        <IndustriesMarquee />
         <Reasons />
         <Services />
         <Pricing onPick={pickPlan} />
@@ -73,6 +76,7 @@ export default function App() {
       </main>
       <Footer />
       <FloatingContact />
+      <Toaster position="top-center" offset={84} richColors />
     </>
   )
 }
