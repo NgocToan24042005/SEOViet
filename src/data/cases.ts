@@ -1,17 +1,12 @@
 // ============================================================
-//  KẾT QUẢ THỰC TẾ — 20 dẫn chứng
-//  Mỗi dẫn chứng = 1 ảnh chụp Google Maps (khung đỏ Top 3) + 2 ảnh đánh giá 5★ của khách thật.
+//  KẾT QUẢ THỰC TẾ — dẫn chứng Top 3 Google Maps
+//  Mỗi dẫn chứng = 1 ảnh tìm kiếm (khung đỏ Top 3) + 1–2 ảnh đánh giá 5★ của khách thật.
 //
 //  CÁCH THÊM:
-//  1. Bỏ ảnh vào thư mục  public/ket-qua/  , đặt tên theo số thứ tự:
-//        01-map.jpg        ← ảnh chụp kết quả tìm kiếm "... gần đây" trên Google Maps
-//        01-review-1.jpg   ← ảnh chụp đánh giá 5★ thứ nhất
-//        01-review-2.jpg   ← ảnh chụp đánh giá 5★ thứ hai
-//  2. Điền business (tên cửa hàng) và đổi  ready: true .
-//  3. (Tuỳ chọn) chỉnh  highlight  để khung đỏ ôm đúng 3 cửa hàng đầu (đơn vị %, tính trên ảnh map).
-//
-//  Chỉ những mục ready: true mới hiện trên web. Hãy dùng ảnh chụp THẬT của khách hàng
-//  (đã xin phép), che tên / ảnh đại diện người đánh giá nếu cần.
+//  1. Bỏ ảnh vào  public/ket-qua/  theo số thứ tự: 11-map.webp, 11-review-1.webp, 11-review-2.webp
+//     (dùng .jpg cũng được — khi đó điền mapImage / reviews bằng đường dẫn .jpg)
+//  2. Thêm 1 dòng vào danh sách bên dưới, đặt  ready: true .
+//  3. highlight = vị trí khung đỏ (đơn vị %, tính trên ảnh map).
 // ============================================================
 
 export type Highlight = { top: number; left: number; width: number; height: number }
@@ -24,38 +19,71 @@ export type Case = {
   business: string
   ready: boolean
   highlight?: Highlight
-  /** Tự lấy theo id nếu để trống */
+  /** Số ảnh đánh giá (mặc định 2) */
+  reviewCount?: 1 | 2
   mapImage?: string
-  reviews?: [string, string]
+  reviews?: string[]
 }
 
-/** Vùng mặc định của 3 kết quả đầu trên ảnh chụp Google Maps điện thoại */
+/** Vùng mặc định của 3 kết quả đầu */
 export const defaultHighlight: Highlight = { top: 34, left: 2, width: 96, height: 58 }
 
 export const cases: Case[] = [
-  { id: '01', industry: 'Quán ăn', keyword: 'quán ăn gần đây', area: 'Quận 1, TP.HCM', business: '', ready: false },
-  { id: '02', industry: 'Spa', keyword: 'spa gần đây', area: 'Quận 3, TP.HCM', business: '', ready: false },
-  { id: '03', industry: 'Nail', keyword: 'tiệm nail gần đây', area: 'Bình Thạnh, TP.HCM', business: '', ready: false },
-  { id: '04', industry: 'Nha khoa', keyword: 'nha khoa gần đây', area: 'Cầu Giấy, Hà Nội', business: '', ready: false },
-  { id: '05', industry: 'Quán cà phê', keyword: 'cà phê gần đây', area: 'Hải Châu, Đà Nẵng', business: '', ready: false },
-  { id: '06', industry: 'Quán ăn', keyword: 'quán lẩu gần đây', area: 'Đống Đa, Hà Nội', business: '', ready: false },
-  { id: '07', industry: 'Spa', keyword: 'spa gội đầu gần đây', area: 'Phú Nhuận, TP.HCM', business: '', ready: false },
-  { id: '08', industry: 'Nail', keyword: 'làm nail gần đây', area: 'Thủ Đức, TP.HCM', business: '', ready: false },
-  { id: '09', industry: 'Nha khoa', keyword: 'niềng răng gần đây', area: 'Quận 10, TP.HCM', business: '', ready: false },
-  { id: '10', industry: 'Salon tóc', keyword: 'cắt tóc gần đây', area: 'Tân Bình, TP.HCM', business: '', ready: false },
-  { id: '11', industry: 'Quán ăn', keyword: 'quán nướng gần đây', area: 'Ninh Kiều, Cần Thơ', business: '', ready: false },
-  { id: '12', industry: 'Spa', keyword: 'massage gần đây', area: 'Nha Trang, Khánh Hòa', business: '', ready: false },
-  { id: '13', industry: 'Nail', keyword: 'nail mi gần đây', area: 'Hoàn Kiếm, Hà Nội', business: '', ready: false },
-  { id: '14', industry: 'Nha khoa', keyword: 'trồng răng implant', area: 'Biên Hòa, Đồng Nai', business: '', ready: false },
-  { id: '15', industry: 'Gym', keyword: 'phòng gym gần đây', area: 'Quận 7, TP.HCM', business: '', ready: false },
-  { id: '16', industry: 'Quán cà phê', keyword: 'cafe làm việc gần đây', area: 'Thanh Xuân, Hà Nội', business: '', ready: false },
-  { id: '17', industry: 'Quán ăn', keyword: 'cơm tấm gần đây', area: 'Gò Vấp, TP.HCM', business: '', ready: false },
-  { id: '18', industry: 'Spa', keyword: 'spa trị mụn gần đây', area: 'Thủ Dầu Một, Bình Dương', business: '', ready: false },
-  { id: '19', industry: 'Nha khoa', keyword: 'nha khoa trẻ em', area: 'Vũng Tàu, BR-VT', business: '', ready: false },
-  { id: '20', industry: 'Khách sạn', keyword: 'khách sạn gần đây', area: 'Đà Lạt, Lâm Đồng', business: '', ready: false },
+  {
+    id: '01', industry: 'Nha khoa', keyword: 'Nha khoa gần đây', area: 'An Khánh, Hà Nội',
+    business: 'Nha Khoa Uy Tín An Khánh', ready: true,
+    highlight: { top: 25.6, left: 7.4, width: 87, height: 44 },
+  },
+  {
+    id: '02', industry: 'Spa', keyword: 'Spa Quận 12', area: 'Hà Nội',
+    business: 'HANA SPA', ready: true,
+    highlight: { top: 23.8, left: 3.1, width: 94, height: 62.5 },
+  },
+  {
+    id: '03', industry: 'Nhà hàng', keyword: 'Nhà hàng tiệc cưới Tân Bình', area: 'Tân Bình, TP.HCM',
+    business: 'Trung tâm Hội nghị Tiệc cưới Grand Palace', ready: true,
+    highlight: { top: 42.2, left: 2, width: 77.7, height: 46.9 },
+  },
+  {
+    id: '04', industry: 'Phòng khám', keyword: 'Phòng khám tai mũi họng Thủ Đức', area: 'Thủ Đức, TP.HCM',
+    business: 'Phòng khám Tai Mũi Họng BS Lưu', ready: true,
+    highlight: { top: 35, left: 5.4, width: 91.7, height: 60.3 },
+  },
+  {
+    id: '05', industry: 'Gara ô tô', keyword: 'Sửa chữa ô tô Bình Thạnh', area: 'Hà Nội',
+    business: 'Gara ôtô Thành An', ready: true,
+    highlight: { top: 40.7, left: 2, width: 78.2, height: 50.6 },
+  },
+  {
+    id: '06', industry: 'Homestay', keyword: 'Homestay Bình Thạnh', area: 'Bình Thạnh, TP.HCM',
+    business: 'Bliss Homestay Bình Thạnh', ready: true,
+    highlight: { top: 45.4, left: 1.9, width: 77, height: 43.9 },
+  },
+  {
+    id: '07', industry: 'Vật liệu xây dựng', keyword: 'Cửa hàng vật liệu xây dựng Hóc Môn', area: 'Hóc Môn, TP.HCM',
+    business: 'Cửa Hàng VLXD Anh Khoa', ready: true, reviewCount: 1,
+    highlight: { top: 41.8, left: 1.9, width: 77, height: 47.4 },
+  },
+  {
+    id: '08', industry: 'Giáo dục', keyword: 'IELTS Bình Thạnh', area: 'Bình Thạnh, TP.HCM',
+    business: 'Trung Tâm IELTS The Tutors', ready: true,
+    highlight: { top: 34.1, left: 4.9, width: 92.2, height: 46.7 },
+  },
+  {
+    id: '09', industry: 'Gym', keyword: 'Phòng gym', area: 'Quốc Oai, Hà Nội',
+    business: 'Winwin Gym Fitness Center', ready: true,
+    highlight: { top: 33.8, left: 4.9, width: 92.2, height: 54.4 },
+  },
+  {
+    id: '10', industry: 'Sửa laptop', keyword: 'Sửa laptop Gò Vấp', area: 'Gò Vấp, TP.HCM',
+    business: 'Sửa Chữa Laptop 24h Gò Vấp', ready: true,
+    highlight: { top: 39.6, left: 1, width: 78, height: 48.7 },
+  },
 ]
 
 export const caseImages = (c: Case) => ({
-  map: c.mapImage ?? `/ket-qua/${c.id}-map.jpg`,
-  reviews: c.reviews ?? ([`/ket-qua/${c.id}-review-1.jpg`, `/ket-qua/${c.id}-review-2.jpg`] as [string, string]),
+  map: c.mapImage ?? `/ket-qua/${c.id}-map.webp`,
+  reviews:
+    c.reviews ??
+    Array.from({ length: c.reviewCount ?? 2 }, (_, i) => `/ket-qua/${c.id}-review-${i + 1}.webp`),
 })

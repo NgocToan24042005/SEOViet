@@ -32,7 +32,7 @@ export function Proofs() {
           </p>
         </div>
 
-        {isDev && (
+        {isDev && list.some((c) => !c.ready) && (
           <p className="mx-auto mt-6 max-w-2xl rounded-2xl border border-dashed border-amber-400 bg-amber-50 p-4 text-sm text-amber-900">
             <b>Chỉ hiện khi chạy thử (dev):</b> bỏ ảnh vào <code>public/ket-qua/</code> và đặt <code>ready: true</code> trong{' '}
             <code>src/data/cases.ts</code>. Mục chưa có ảnh sẽ tự ẩn trên web thật.
@@ -57,9 +57,9 @@ export function Proofs() {
           ))}
         </div>
 
-        <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((c) => (
-            <li key={c.id}>
+            <li key={c.id} className="min-w-0">
               <CaseCard c={c} onOpen={() => setOpen(c)} />
             </li>
           ))}
@@ -79,13 +79,13 @@ export function Proofs() {
       </div>
 
       <Dialog open={!!open} onOpenChange={(o) => !o && setOpen(null)}>
-        <DialogContent className="max-h-[92vh] overflow-y-auto rounded-3xl bg-white p-5 sm:max-w-4xl md:p-8">
+        <DialogContent className="max-h-[92vh] grid-cols-1 overflow-y-auto rounded-3xl bg-white p-5 sm:max-w-4xl md:p-8 [&>*]:min-w-0">
           {open && (
             <>
               <DialogTitle className="pr-8 text-lg font-bold text-ink">
                 {open.business || `Dẫn chứng #${open.id}`} · Top 3 "{open.keyword}"
               </DialogTitle>
-              <div className="grid gap-5 md:grid-cols-[1fr_1fr]">
+              <div className="grid min-w-0 grid-cols-1 gap-5 md:grid-cols-2 [&>*]:min-w-0">
                 <MapShot c={open} large />
                 <div className="grid content-start gap-4">
                   {caseImages(open).reviews.map((src, i) => (
@@ -107,7 +107,7 @@ function CaseCard({ c, onOpen }: { c: Case; onOpen: () => void }) {
     <button
       type="button"
       onClick={onOpen}
-      className="reveal group flex w-full flex-col overflow-hidden rounded-3xl bg-white text-left ring-1 ring-brand-100 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-900/10"
+      className="reveal group flex h-full w-full flex-col overflow-hidden rounded-3xl bg-white text-left ring-1 ring-brand-100 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-900/10"
     >
       <div className="flex items-center gap-2 border-b border-brand-50 px-4 py-3">
         <span className="flex h-9 flex-1 items-center gap-2 rounded-full bg-brand-50 px-3 text-sm text-ink/70">
@@ -119,7 +119,7 @@ function CaseCard({ c, onOpen }: { c: Case; onOpen: () => void }) {
 
       <div className="p-4">
         <MapShot c={c} />
-        <div className="mt-3 grid grid-cols-2 gap-3">
+        <div className={`mt-3 grid gap-3 ${img.reviews.length > 1 ? 'grid-cols-2' : 'grid-cols-1'}`}>
           {img.reviews.map((src, i) => (
             <Shot key={src} src={src} ready={c.ready} label={`${c.id}-review-${i + 1}`} alt={`Đánh giá 5 sao ${i + 1}`} small />
           ))}
@@ -143,13 +143,13 @@ function CaseCard({ c, onOpen }: { c: Case; onOpen: () => void }) {
 function MapShot({ c, large }: { c: Case; large?: boolean }) {
   const h = c.highlight ?? defaultHighlight
   return (
-    <div className={`relative overflow-hidden rounded-2xl bg-brand-50 ${large ? '' : 'aspect-[9/14]'}`}>
+    <div className={`relative overflow-hidden rounded-2xl bg-brand-50 ${large || c.ready ? '' : 'aspect-[9/14]'}`}>
       {c.ready ? (
         <img
           src={caseImages(c).map}
           alt={`Kết quả Google Maps cho "${c.keyword}" tại ${c.area}`}
           loading="lazy"
-          className={large ? 'w-full' : 'size-full object-cover object-top'}
+          className="block w-full"
         />
       ) : (
         <Placeholder label={`${c.id}-map.jpg`} tall={large} />
