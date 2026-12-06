@@ -125,7 +125,7 @@ export function Pricing({ onPick }: { onPick: (plan: string) => void }) {
                 <span className="block text-[1.7rem] font-extrabold tracking-tight tabular-nums">
                   {p.amount ? (
                     <>
-                      <NumberTicker value={p.amount} startValue={Math.round(p.amount * 0.6)} className="tracking-tight text-current" />đ
+                      <NumberTicker value={p.amount} startValue={Math.round(p.amount * 0.6)} step={100000} className="tracking-tight text-current" />đ
                     </>
                   ) : (
                     p.price

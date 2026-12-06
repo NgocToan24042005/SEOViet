@@ -9,6 +9,8 @@ interface NumberTickerProps extends ComponentPropsWithoutRef<"span"> {
   direction?: "up" | "down"
   delay?: number
   decimalPlaces?: number
+  /** làm tròn số hiển thị theo bước này (ví dụ 100000 cho giá tiền) */
+  step?: number
 }
 
 export function NumberTicker({
@@ -18,6 +20,7 @@ export function NumberTicker({
   delay = 0,
   className,
   decimalPlaces = 0,
+  step,
   ...props
 }: NumberTickerProps) {
   const ref = useRef<HTMLSpanElement>(null)
@@ -51,10 +54,10 @@ export function NumberTicker({
           ref.current.textContent = Intl.NumberFormat("vi-VN", {
             minimumFractionDigits: decimalPlaces,
             maximumFractionDigits: decimalPlaces,
-          }).format(Number(latest.toFixed(decimalPlaces)))
+          }).format(step ? Math.round(latest / step) * step : Number(latest.toFixed(decimalPlaces)))
         }
       }),
-    [springValue, decimalPlaces]
+    [springValue, decimalPlaces, step]
   )
 
   return (
