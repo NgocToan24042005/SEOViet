@@ -11,10 +11,17 @@ export const brand = {
   leadEndpoint: '',
 }
 
+import { cases } from './cases'
+
+// "Kết quả" chỉ hiện trên menu khi đã có ít nhất 1 dẫn chứng có ảnh (hoặc khi chạy dev)
+const hasProofs = import.meta.env.DEV || cases.some((c) => c.ready)
+
 export const nav = [
   { label: 'Dịch vụ', href: '#dich-vu' },
+  ...(hasProofs ? [{ label: 'Kết quả', href: '#ket-qua' }] : []),
   { label: 'Bảng giá', href: '#bang-gia' },
   { label: 'Quy trình', href: '#quy-trinh' },
+  { label: 'Quà tặng', href: '#qua-tang' },
   { label: 'Hỏi đáp', href: '#hoi-dap' },
 ]
 
