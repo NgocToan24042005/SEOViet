@@ -61,12 +61,16 @@ export function HeroProofs() {
         </div>
 
         {/* Trình chiếu */}
-        <div ref={emblaRef} className="overflow-hidden" aria-roledescription="carousel" aria-label="Dẫn chứng Top 3 Google Maps và đánh giá của khách">
-          <div className="flex touch-pan-y">
-            {slides.map((s, i) => (
-              <Slide key={s.src} s={s} eager={i < 3} active={i === index} />
-            ))}
+        <div className="group/car relative">
+          <div ref={emblaRef} className="overflow-hidden" aria-roledescription="carousel" aria-label="Dẫn chứng Top 3 Google Maps và đánh giá của khách">
+            <div className="flex touch-pan-y">
+              {slides.map((s, i) => (
+                <Slide key={s.src} s={s} eager={i < 3} active={i === index} />
+              ))}
+            </div>
           </div>
+          <SideArrow dir="prev" onClick={() => embla?.scrollPrev()} />
+          <SideArrow dir="next" onClick={() => embla?.scrollNext()} />
         </div>
 
         {/* Thông tin cửa hàng đang hiện */}
@@ -133,6 +137,27 @@ export function HeroProofs() {
         </p>
       </div>
     </div>
+  )
+}
+
+function SideArrow({ dir, onClick }: { dir: 'prev' | 'next'; onClick: () => void }) {
+  const Icon = dir === 'prev' ? ChevronLeft : ChevronRight
+  return (
+    <button
+      type="button"
+      aria-label={dir === 'prev' ? 'Ảnh trước' : 'Ảnh tiếp'}
+      onClick={onClick}
+      className={`group/btn absolute top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-brand-700 shadow-lg shadow-black/30 ring-1 ring-white/60 backdrop-blur transition duration-300 hover:scale-110 hover:bg-white hover:text-brand-600 active:scale-95 sm:opacity-70 sm:group-hover/car:opacity-100 ${
+        dir === 'prev' ? 'left-2' : 'right-2'
+      }`}
+    >
+      <Icon
+        className={`size-5 transition-transform duration-300 ${
+          dir === 'prev' ? 'group-hover/btn:-translate-x-0.5' : 'group-hover/btn:translate-x-0.5'
+        }`}
+      />
+      <span className="pointer-events-none absolute inset-0 rounded-full ring-2 ring-white/70 opacity-0 transition group-active/btn:scale-125 group-active/btn:opacity-100" />
+    </button>
   )
 }
 
