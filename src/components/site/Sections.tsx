@@ -205,26 +205,37 @@ export function Process() {
 }
 
 /* ---------- Cam kết + ngành nghề ---------- */
+const principles = [
+  'Không lấy bất cứ chi phí nào khi khách hàng không hài lòng',
+  'Không đánh giá 1 sao, bôi nhọ, chơi xấu đối thủ',
+  'Luôn trung thực, cái gì không biết thì bảo không biết',
+]
+
 export function Commitment() {
   return (
     <section className="pb-24">
       <div className="mx-auto max-w-6xl px-5">
-        <div className="reveal grid gap-10 overflow-hidden rounded-[32px] bg-gradient-to-br from-brand-600 to-brand-800 p-8 text-white md:grid-cols-2 md:p-12">
+        <div className="reveal grid gap-10 overflow-hidden rounded-[32px] bg-gradient-to-br from-brand-600 to-brand-800 p-8 text-white md:p-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
           <div>
             <BadgeCheck className="size-10 text-brand-200" />
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight">Không đánh giá ảo. Không rủi ro bị khóa hồ sơ.</h2>
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">Nguyên tắc 3 không</h2>
             <p className="mt-4 leading-relaxed text-white/80">
-              Google ngày càng mạnh tay với đánh giá mua bán: xóa hàng loạt, gắn cảnh báo, thậm chí tạm ngưng hồ sơ.
-              {` ${brand.name}`} giúp bạn xây uy tín bền vững bằng đánh giá từ chính khách hàng thật.
+              Cam kết {brand.name} giữ với mọi khách hàng, từ ngày đầu tư vấn đến khi kết thúc hợp đồng.
             </p>
           </div>
-          <div className="flex flex-col items-start justify-center rounded-3xl bg-white/[0.07] p-8 ring-1 ring-white/15 md:items-center md:text-center">
-            <p className="text-7xl font-extrabold tracking-tight md:text-8xl">
-              <NumberTicker value={100} startValue={0} direction="down" className="text-current" />
-            </p>
-            <p className="mt-2 text-lg font-semibold">đánh giá ảo</p>
-            <p className="mt-1 text-sm text-white/70">Mọi đánh giá đến từ khách hàng thật của bạn</p>
-          </div>
+          <ol className="grid gap-4">
+            {principles.map((p, i) => (
+              <li
+                key={p}
+                className="flex items-center gap-4 rounded-2xl bg-white/[0.08] p-5 ring-1 ring-white/15 md:p-6"
+              >
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-white text-xl font-extrabold text-brand-700">
+                  {i + 1}
+                </span>
+                <p className="text-lg font-semibold leading-snug">{p}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>
