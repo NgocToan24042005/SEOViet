@@ -6,6 +6,10 @@ import { brand, heroPoints } from '@/data/content'
 import { scrollToHash } from '@/lib/scroll'
 import { ShimmerButton } from '@/components/ui/shimmer-button'
 import { MapMock } from './MapMock'
+import { HeroProofs } from './HeroProofs'
+import { cases } from '@/data/cases'
+
+const hasProofs = cases.some((c) => c.ready)
 
 export function Hero() {
   const root = useRef<HTMLElement>(null)
@@ -80,7 +84,7 @@ export function Hero() {
           </ul>
         </div>
 
-        <MapMock />
+        {hasProofs ? <HeroProofs /> : <MapMock />}
       </div>
     </section>
   )
